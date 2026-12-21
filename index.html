@@ -3,596 +3,106 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A computer science ePortfolio showcasing the design and development of a workout tracking capstone project.">
+  <meta name="description" content="A computer science ePortfolio about a workout tracking capstone project.">
   <title>CS 499 ePortfolio | Workout Tracker</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --page: #0b0d12;
-      --surface: #121621;
-      --surface-raised: #181e2a;
-      --border: #293142;
-      --text: #f3f5f8;
-      --muted: #a7b0c0;
-      --accent: #9ee6c0;
-      --accent-dark: #143b30;
-      --content-width: 1080px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 88px;
-    }
-
-    body {
-      margin: 0;
-      background:
-        radial-gradient(ellipse at 75% 0, rgb(55 111 88 / 15%), transparent 34rem),
-        var(--page);
-      color: var(--text);
-      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-
-    a {
-      color: var(--accent);
-    }
-
-    a:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 4px;
-      border-radius: 3px;
-    }
-
-    .wrap {
-      width: min(var(--content-width), calc(100% - 40px));
-      margin-inline: auto;
-    }
-
-    .site-header {
-      position: sticky;
-      z-index: 5;
-      top: 0;
-      background: rgb(11 13 18 / 88%);
-      border-bottom: 1px solid rgb(255 255 255 / 8%);
-      backdrop-filter: blur(14px);
-    }
-
-    .header-inner {
-      min-height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .brand {
-      color: var(--text);
-      font-size: .95rem;
-      font-weight: 750;
-      letter-spacing: -.02em;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .brand span {
-      color: var(--accent);
-    }
-
-    .top-link {
-      color: var(--muted);
-      font-size: .9rem;
-      text-decoration: none;
-    }
-
-    .top-link:hover,
-    .top-link:focus-visible {
-      color: var(--text);
-    }
-
-    .hero {
-      padding-block: clamp(72px, 12vw, 132px) 72px;
-    }
-
-    .eyebrow {
-      margin: 0 0 14px;
-      color: var(--accent);
-      font-size: .78rem;
-      font-weight: 750;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-    }
-
-    h1,
-    h2,
-    h3,
-    p {
-      margin-top: 0;
-    }
-
-    h1 {
-      max-width: 780px;
-      margin-bottom: 22px;
-      font-size: clamp(2.6rem, 8vw, 5.2rem);
-      line-height: 1.02;
-      letter-spacing: -.065em;
-    }
-
-    .hero-copy {
-      max-width: 650px;
-      margin-bottom: 30px;
-      color: var(--muted);
-      font-size: clamp(1.05rem, 2vw, 1.2rem);
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .button {
-      display: inline-flex;
-      min-height: 46px;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 17px;
-      border: 1px solid var(--accent);
-      border-radius: 8px;
-      background: var(--accent);
-      color: #10251c;
-      font-weight: 750;
-      text-decoration: none;
-      transition: transform 140ms ease, background 140ms ease;
-    }
-
-    .button:hover {
-      transform: translateY(-2px);
-      background: #b7f2d2;
-    }
-
-    .button.secondary {
-      background: transparent;
-      color: var(--text);
-      border-color: var(--border);
-    }
-
-    .button.secondary:hover {
-      border-color: var(--accent);
-    }
-
-    .project-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      margin-bottom: 84px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--border);
-    }
-
-    .project-fact {
-      padding: 19px 22px;
-      background: var(--surface);
-    }
-
-    .project-fact strong {
-      display: block;
-      margin-bottom: 4px;
-      font-size: .9rem;
-    }
-
-    .project-fact span {
-      color: var(--muted);
-      font-size: .9rem;
-    }
-
-    .section-heading {
-      max-width: 650px;
-      margin-bottom: 28px;
-    }
-
-    .section-heading h2 {
-      margin-bottom: 8px;
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
-      line-height: 1.15;
-      letter-spacing: -.04em;
-    }
-
-    .section-heading p {
-      margin-bottom: 0;
-      color: var(--muted);
-    }
-
-    .contents {
-      margin-bottom: 88px;
-    }
-
-    .contents-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .contents a {
-      display: flex;
-      min-height: 82px;
-      align-items: center;
-      gap: 16px;
-      padding: 15px 18px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface);
-      color: var(--text);
-      font-weight: 700;
-      text-decoration: none;
-      transition: border-color 140ms ease, background 140ms ease;
-    }
-
-    .contents a:hover {
-      border-color: var(--accent);
-      background: var(--surface-raised);
-    }
-
-    .section-number {
-      color: var(--accent);
-      font-size: .82rem;
-      font-weight: 800;
-      letter-spacing: .08em;
-    }
-
-    .contents .arrow {
-      margin-left: auto;
-      color: var(--muted);
-      font-size: 1.2rem;
-    }
-
-    .portfolio-section {
-      padding-block: 36px;
-      border-top: 1px solid var(--border);
-      scroll-margin-top: 84px;
-    }
-
-    .section-title {
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-
-    .section-title .section-number {
-      padding-top: 7px;
-    }
-
-    .section-title h2 {
-      margin-bottom: 4px;
-      font-size: clamp(1.5rem, 3vw, 2rem);
-      line-height: 1.2;
-      letter-spacing: -.035em;
-    }
-
-    .section-title p {
-      margin-bottom: 0;
-      color: var(--muted);
-    }
-
-    .section-content {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(230px, .7fr);
-      gap: 28px;
-      align-items: start;
-      padding-left: 46px;
-    }
-
-    .section-content > div > p:last-child {
-      margin-bottom: 0;
-    }
-
-    .section-content p,
-    .section-content li {
-      color: var(--muted);
-    }
-
-    .section-content strong {
-      color: var(--text);
-    }
-
-    .prompt-card {
-      padding: 19px 20px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface);
-    }
-
-    .prompt-card h3 {
-      margin-bottom: 9px;
-      font-size: .95rem;
-    }
-
-    .prompt-card ul {
-      margin: 0;
-      padding-left: 19px;
-    }
-
-    .prompt-card li {
-      margin-block: 5px;
-      font-size: .9rem;
-    }
-
-    .placeholder {
-      display: inline-block;
-      padding: 3px 8px;
-      border: 1px dashed #536071;
-      border-radius: 5px;
-      color: #d3dae4;
-      font-size: .88rem;
-    }
-
-    .artifact-list {
-      display: grid;
-      gap: 10px;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .artifact-list li {
-      padding: 14px 16px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-    }
-
-    footer {
-      margin-top: 52px;
-      padding-block: 26px 38px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: .9rem;
-    }
-
-    footer a {
-      text-decoration: none;
-    }
-
-    @media (max-width: 700px) {
-      .wrap {
-        width: min(100% - 28px, var(--content-width));
-      }
-
-      .project-strip {
-        grid-template-columns: 1fr;
-        margin-bottom: 65px;
-      }
-
-      .contents-grid,
-      .section-content {
-        grid-template-columns: 1fr;
-      }
-
-      .section-content {
-        gap: 18px;
-        padding-left: 0;
-      }
-
-      .portfolio-section {
-        padding-block: 28px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <div class="wrap header-inner">
+    <div class="container header-content">
       <a class="brand" href="#top">CS 499 <span>ePortfolio</span></a>
-      <a class="top-link" href="#contents">Explore the portfolio <span aria-hidden="true">↓</span></a>
+      <a class="header-link" href="#sections">Portfolio sections</a>
     </div>
   </header>
 
-  <main id="top" class="wrap">
-    <section class="hero" aria-labelledby="page-title">
+  <main id="top" class="container">
+    <section class="intro">
       <p class="eyebrow">Computer Science Capstone</p>
-      <h1>Building better habits, one workout at a time.</h1>
-      <p class="hero-copy">
-        I’m <span class="placeholder">Your Name</span>. This ePortfolio documents my growth as a computer science
-        student through the design and enhancement of a workout tracking application.
+      <h1>Workout Tracking Application</h1>
+      <p class="intro-text">
+        I'm <span class="placeholder">Your Name</span>. This portfolio presents my capstone project and reflects on
+        my growth as a computer science student.
       </p>
-      <div class="hero-actions">
-        <a class="button" href="#contents">View the six sections <span aria-hidden="true">&nbsp;↓</span></a>
-        <a class="button secondary" href="#artifacts">Explore project artifacts</a>
-      </div>
+      <p class="project-summary">
+        The project focuses on helping people record workouts, follow their progress, and make informed decisions
+        about their training.
+      </p>
     </section>
 
-    <section class="project-strip" aria-label="Project overview">
-      <div class="project-fact">
-        <strong>Capstone project</strong>
-        <span>Workout tracking application</span>
-      </div>
-      <div class="project-fact">
-        <strong>Focus</strong>
-        <span>Progress, recommendations, and useful training insights</span>
-      </div>
-      <div class="project-fact">
-        <strong>Portfolio</strong>
-        <span>CS 499 · <span class="placeholder">Institution / program</span></span>
-      </div>
+    <nav id="sections" class="section-nav" aria-label="Portfolio sections">
+      <h2>Portfolio sections</h2>
+      <ol>
+        <li><a href="#self-assessment">Professional Self-Assessment</a></li>
+        <li><a href="#code-review">Code Review</a></li>
+        <li><a href="#software-design">Software Design and Engineering</a></li>
+        <li><a href="#algorithms">Algorithms and Data Structures</a></li>
+        <li><a href="#databases">Databases</a></li>
+        <li><a href="#artifacts">Artifacts and Source Code</a></li>
+      </ol>
+    </nav>
+
+    <section id="self-assessment" class="portfolio-section">
+      <p class="section-number">01</p>
+      <h2>Professional Self-Assessment</h2>
+      <p class="section-description">
+        Reflect on your degree, technical skills, professional development, and career goals.
+      </p>
+      <p><span class="placeholder">Write your reflection here.</span> Describe how your coursework and capstone experience shaped your approach to problem-solving. Discuss your strengths, the skills you developed, how you collaborate, and your career goals.</p>
+      <p>Connect the workout tracker to your professional plans: what user need does it address, and what did building it teach you about delivering useful, reliable software?</p>
     </section>
 
-    <section id="contents" class="contents" aria-labelledby="contents-title">
-      <div class="section-heading">
-        <p class="eyebrow">Portfolio contents</p>
-        <h2 id="contents-title">A closer look at my work</h2>
-        <p>Explore the six sections in order. Replace the prompts with your reflections, demonstrations, and project links.</p>
-      </div>
-      <nav class="contents-grid" aria-label="Portfolio sections">
-        <a href="#self-assessment"><span class="section-number">01</span> Professional Self-Assessment <span class="arrow" aria-hidden="true">›</span></a>
-        <a href="#code-review"><span class="section-number">02</span> Code Review <span class="arrow" aria-hidden="true">›</span></a>
-        <a href="#software-design"><span class="section-number">03</span> Software Design and Engineering <span class="arrow" aria-hidden="true">›</span></a>
-        <a href="#algorithms"><span class="section-number">04</span> Algorithms and Data Structures <span class="arrow" aria-hidden="true">›</span></a>
-        <a href="#databases"><span class="section-number">05</span> Databases <span class="arrow" aria-hidden="true">›</span></a>
-        <a href="#artifacts"><span class="section-number">06</span> Artifacts and Source Code <span class="arrow" aria-hidden="true">›</span></a>
-      </nav>
+    <section id="code-review" class="portfolio-section">
+      <p class="section-number">02</p>
+      <h2>Code Review</h2>
+      <p class="section-description">
+        Introduce the original artifact and discuss your planned enhancements.
+      </p>
+      <p><strong>Code review video:</strong> <span class="placeholder">Add your recorded video link.</span></p>
+      <p>Walk through the original workout tracker, describe its strengths and limitations, and explain the improvements planned for its design, algorithms, and database.</p>
     </section>
 
-    <section id="self-assessment" class="portfolio-section" aria-labelledby="self-assessment-title">
-      <div class="section-title">
-        <span class="section-number">01</span>
-        <div>
-          <h2 id="self-assessment-title">Professional Self-Assessment</h2>
-          <p>Reflect on your degree, technical skills, professional development, and career goals.</p>
-        </div>
-      </div>
-      <div class="section-content">
-        <div>
-          <p><span class="placeholder">Write your reflection here.</span> Describe how your computer science coursework and capstone experience have shaped your approach to solving problems. Discuss the strengths you bring to a team, skills you developed, and how you plan to use them in your career.</p>
-          <p>Connect the workout tracker to your professional goals: what user need does it address, and what did building it teach you about delivering reliable software?</p>
-        </div>
-        <aside class="prompt-card">
-          <h3>Reflection prompts</h3>
-          <ul>
-            <li>What skills grew most during the degree?</li>
-            <li>How do you collaborate and communicate?</li>
-            <li>What are your next career goals?</li>
-          </ul>
-        </aside>
-      </div>
+    <section id="software-design" class="portfolio-section">
+      <p class="section-number">03</p>
+      <h2>Software Design and Engineering</h2>
+      <p class="section-description">Milestone Two: Progress tab enhancement and supporting code.</p>
+      <p><span class="placeholder">Describe the Progress tab enhancement.</span> Explain how its design helps users understand workout consistency and progress over time. Include the engineering and usability choices you made.</p>
+      <p><strong>Artifact:</strong> <span class="placeholder">Add a screenshot, demo, or code link.</span></p>
     </section>
 
-    <section id="code-review" class="portfolio-section" aria-labelledby="code-review-title">
-      <div class="section-title">
-        <span class="section-number">02</span>
-        <div>
-          <h2 id="code-review-title">Code Review</h2>
-          <p>Introduce the original artifact and explain the enhancements you planned.</p>
-        </div>
-      </div>
-      <div class="section-content">
-        <div>
-          <p><span class="placeholder">Add your recorded code-review video link.</span></p>
-          <p>In the video, walk through the original workout tracker, identify its strengths and limitations, and explain the improvements you selected for software design, algorithms, and database functionality.</p>
-        </div>
-        <aside class="prompt-card">
-          <h3>Include in your review</h3>
-          <ul>
-            <li>Original application overview</li>
-            <li>Code walkthrough and observations</li>
-            <li>Planned enhancements and rationale</li>
-          </ul>
-        </aside>
-      </div>
+    <section id="algorithms" class="portfolio-section">
+      <p class="section-number">04</p>
+      <h2>Algorithms and Data Structures</h2>
+      <p class="section-description">Milestone Three: workout recommendations and plateau detection.</p>
+      <p><span class="placeholder">Describe your algorithm enhancement.</span> Explain how the app uses workout history to recommend a next step or identify a plateau. Describe the data structures, logic, and performance considerations.</p>
+      <p><strong>Artifact:</strong> <span class="placeholder">Add a demo, pseudocode, or implementation link.</span></p>
     </section>
 
-    <section id="software-design" class="portfolio-section" aria-labelledby="software-design-title">
-      <div class="section-title">
-        <span class="section-number">03</span>
-        <div>
-          <h2 id="software-design-title">Software Design and Engineering</h2>
-          <p>Milestone Two · Progress tab enhancement and supporting code.</p>
-        </div>
-      </div>
-      <div class="section-content">
-        <div>
-          <p><span class="placeholder">Describe the Progress tab enhancement.</span> Explain how its design helps users understand workout consistency and progress over time. Discuss the engineering choices, implementation, and any accessibility or usability considerations.</p>
-          <p><strong>Artifact:</strong> <span class="placeholder">Add a screenshot, demo, or code link.</span></p>
-        </div>
-        <aside class="prompt-card">
-          <h3>Enhancement narrative</h3>
-          <ul>
-            <li>Describe the artifact</li>
-            <li>Explain why you selected it</li>
-            <li>Summarize changes and outcomes</li>
-          </ul>
-        </aside>
-      </div>
+    <section id="databases" class="portfolio-section">
+      <p class="section-number">05</p>
+      <h2>Databases</h2>
+      <p class="section-description">Milestone Four: schema, validation, indexing, and query performance.</p>
+      <p><span class="placeholder">Describe your database enhancement.</span> Explain how you improved the workout data model, added validation or indexing, and measured query performance. Include tradeoffs and outcomes.</p>
+      <p><strong>Artifact:</strong> <span class="placeholder">Add a schema, query comparison, or code link.</span></p>
     </section>
 
-    <section id="algorithms" class="portfolio-section" aria-labelledby="algorithms-title">
-      <div class="section-title">
-        <span class="section-number">04</span>
-        <div>
-          <h2 id="algorithms-title">Algorithms and Data Structures</h2>
-          <p>Milestone Three · Workout recommendations and plateau detection.</p>
-        </div>
-      </div>
-      <div class="section-content">
-        <div>
-          <p><span class="placeholder">Describe your algorithm enhancement.</span> Explain how the application uses workout history to recommend a next step and/or detect when progress has plateaued. Describe the data structures, logic, and how you considered accuracy and performance.</p>
-          <p><strong>Artifact:</strong> <span class="placeholder">Add a demo, pseudocode, or implementation link.</span></p>
-        </div>
-        <aside class="prompt-card">
-          <h3>Enhancement narrative</h3>
-          <ul>
-            <li>Describe the artifact</li>
-            <li>Explain why you selected it</li>
-            <li>Summarize changes and outcomes</li>
-          </ul>
-        </aside>
-      </div>
+    <section id="artifacts" class="portfolio-section">
+      <p class="section-number">06</p>
+      <h2>Artifacts and Source Code</h2>
+      <p class="section-description">Link to the original project, enhanced project, and source code.</p>
+      <ul class="artifact-links">
+        <li><strong>Original artifact:</strong> <span class="placeholder">Add project link.</span></li>
+        <li><strong>Enhanced artifact:</strong> <span class="placeholder">Add project link.</span></li>
+        <li><strong>GitHub repository:</strong> <span class="placeholder">Add repository link.</span></li>
+      </ul>
     </section>
-
-    <section id="databases" class="portfolio-section" aria-labelledby="databases-title">
-      <div class="section-title">
-        <span class="section-number">05</span>
-        <div>
-          <h2 id="databases-title">Databases</h2>
-          <p>Milestone Four · Indexing, schema improvements, validation, and query performance.</p>
-        </div>
-      </div>
-      <div class="section-content">
-        <div>
-          <p><span class="placeholder">Describe your database enhancement.</span> Explain how you improved the workout data model, added validation or indexing, and measured query performance. Include the tradeoffs and how the changes support the application’s users.</p>
-          <p><strong>Artifact:</strong> <span class="placeholder">Add schema, query comparison, or code link.</span></p>
-        </div>
-        <aside class="prompt-card">
-          <h3>Enhancement narrative</h3>
-          <ul>
-            <li>Describe the artifact</li>
-            <li>Explain why you selected it</li>
-            <li>Summarize changes and outcomes</li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-
-    <section id="artifacts" class="portfolio-section" aria-labelledby="artifacts-title">
-      <div class="section-title">
-        <span class="section-number">06</span>
-        <div>
-          <h2 id="artifacts-title">Artifacts and Source Code</h2>
-          <p>Gather the original project, enhanced project, and repository links in one place.</p>
-        </div>
-      </div>
-      <div class="section-content">
-        <div>
-          <p>Use these links to make it easy to review the project and its progression. Replace each prompt with a working URL and a short note describing what it contains.</p>
-        </div>
-        <ul class="artifact-list">
-          <li><strong>Original artifact</strong><br><span class="placeholder">Add project link</span></li>
-          <li><strong>Enhanced artifact</strong><br><span class="placeholder">Add project link</span></li>
-          <li><strong>GitHub repository</strong><br><span class="placeholder">Add repository link</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <footer>
-      <div class="wrap" style="padding: 0">
-        <span class="placeholder">Your Name</span> · CS 499 ePortfolio · <a href="#top">Back to top ↑</a>
-      </div>
-    </footer>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; <span id="current-year"></span> Your Name · CS 499 ePortfolio</span>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
 </body>
 </html>
