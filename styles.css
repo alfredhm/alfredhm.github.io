@@ -200,6 +200,83 @@ h1 {
   font-size: .9rem;
 }
 
+.assessment-details {
+  margin-top: 20px;
+  border: 1px solid #d5dde5;
+  border-radius: 8px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.assessment-details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  color: #245b8a;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 0.2s ease;
+}
+
+/* Remove default collapse icon */
+.assessment-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.assessment-details > summary::marker {
+  content: "";
+}
+
+/* Custom chevron */
+.assessment-details > summary::after {
+  content: "";
+  display: block;
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+  margin-right: 4px;
+}
+
+.assessment-details[open] > summary::after {
+  transform: rotate(225deg);
+}
+
+.assessment-details > summary:hover {
+  background-color: #f0f4f8;
+}
+
+.assessment-details > summary:focus-visible {
+  outline: 2px solid #245b8a;
+  outline-offset: -4px;
+}
+
+.assessment-details[open] > summary {
+  border-bottom: 1px solid #d5dde5;
+}
+
+.assessment-content {
+  padding: 8px 24px 24px;
+}
+
+.assessment-content h3 {
+  margin-top: 28px;
+  margin-bottom: 12px;
+  font-size: 1.15rem;
+  color: #1b2938;
+}
+
+.assessment-content p {
+  margin-bottom: 16px;
+  line-height: 1.75;
+}
+
 @media (max-width: 620px) {
   .container {
     width: min(var(--content-width), calc(100% - 28px));
@@ -230,3 +307,4 @@ h1 {
     scroll-behavior: auto;
   }
 }
+
