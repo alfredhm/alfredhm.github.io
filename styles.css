@@ -167,7 +167,9 @@ h1 {
 .video-player {
   display: block;
   width: 100%;
-  max-height: 70vh;
+  max-width: 720px;
+  height: auto;
+  aspect-ratio: 16 / 9;
   margin-block: 12px;
   border: 1px solid var(--border);
   border-radius: 8px;
